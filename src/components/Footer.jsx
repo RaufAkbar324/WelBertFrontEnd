@@ -81,7 +81,7 @@ const Footer = () => {
               {socials.map((s) => (
                 <a
                   key={s.name}
-                  href="/#"
+                  href="#contact"
                   className="footer__social"
                   aria-label={s.name}
                   title={s.name}
@@ -105,7 +105,7 @@ const Footer = () => {
                 <ul className="footer__col-links">
                   {col.links.map((link) => (
                     <li key={link.label}>
-                      <a href="/#" className="footer__link">
+                      <a href="#about" className="footer__link">
                         {link.label}
                         {link.badge && (
                           <span className="footer__link-badge">{link.badge}</span>
@@ -126,7 +126,7 @@ const Footer = () => {
           </p>
           <nav className="footer__legal" aria-label="Legal links">
             {['Terms of Service', 'Privacy Policy', 'Cookie Settings', 'Security Logs'].map((l) => (
-              <a key={l} href="/#" className="footer__legal-link">{l}</a>
+              <a key={l} href="#contact" className="footer__legal-link">{l}</a>
             ))}
           </nav>
         </div>

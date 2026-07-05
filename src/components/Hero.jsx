@@ -10,16 +10,18 @@ const slides = [
   {
     heading: (
       <>
-        Leading change<br />
-        through AI-native<br />
+        Leading change
+        <br />
+        through AI-native
+        <br />
         technology
       </>
     ),
     subtitle: (
       <>
         Strategy, consulting, and technology services{" "}
-        <em className="hero__highlight">built</em>{" "}
-        for the next era of enterprise growth.
+        <em className="hero__highlight">built</em> for the next era of
+        enterprise growth.
       </>
     ),
     cta: "LEAD WITH AI",
@@ -29,8 +31,8 @@ const slides = [
   {
     heading: (
       <>
-        Make your website<br />
-        a growth engine.
+        Make your website
+        <br />a growth engine.
       </>
     ),
     subtitle: (
@@ -46,7 +48,8 @@ const slides = [
   {
     heading: (
       <>
-        Powering the next<br />
+        Powering the next
+        <br />
         generation of the web.
       </>
     ),
@@ -120,11 +123,12 @@ const Hero = () => {
 
   return (
     <section className="hero" id="hero">
-
       {slides.map((s, i) => (
         <div
           key={i}
-          className={"hero__bg-layer" + (i === current ? " hero__bg-layer--active" : "")}
+          className={
+            "hero__bg-layer" + (i === current ? " hero__bg-layer--active" : "")
+          }
         >
           {s.bgType === "video" ? (
             <video
@@ -147,19 +151,32 @@ const Hero = () => {
 
       <div className="hero__overlay" />
 
-      <div className={"hero__content " + (animating ? "hero__content--out" : "hero__content--in")}>
+      <div
+        className={
+          "hero__content " +
+          (animating ? "hero__content--out" : "hero__content--in")
+        }
+      >
         <h1 className="hero__title">{slide.heading}</h1>
         <p className="hero__subtitle">{slide.subtitle}</p>
-        <a href="#" className="hero__cta">
+        <a href="#contact" className="hero__cta">
           {slide.cta} <span className="hero__cta-arrow">&#8594;</span>
         </a>
       </div>
 
-      <button className="hero__nav hero__nav--prev" onClick={prev} aria-label="Previous slide">
+      <button
+        className="hero__nav hero__nav--prev"
+        onClick={prev}
+        aria-label="Previous slide"
+      >
         &#8249;
       </button>
 
-      <button className="hero__nav hero__nav--next" onClick={next} aria-label="Next slide">
+      <button
+        className="hero__nav hero__nav--next"
+        onClick={next}
+        aria-label="Next slide"
+      >
         &#8250;
       </button>
 
@@ -167,7 +184,9 @@ const Hero = () => {
         {slides.map((_, i) => (
           <button
             key={i}
-            className={"hero__dot" + (i === current ? " hero__dot--active" : "")}
+            className={
+              "hero__dot" + (i === current ? " hero__dot--active" : "")
+            }
             onClick={() => goTo(i)}
             aria-label={"Go to slide " + (i + 1)}
           >
@@ -180,8 +199,6 @@ const Hero = () => {
           </button>
         ))}
       </div>
-
-
     </section>
   );
 };

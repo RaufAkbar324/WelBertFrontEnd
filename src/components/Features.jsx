@@ -8,7 +8,7 @@ const products = [
     label: 'Visual Designer',
     headline: 'Design with the full power of CSS, visually',
     body: 'Take control of HTML5, CSS3, and JavaScript within a visual canvas. Build flexbox layouts, grids, custom classes, and interactions without writing code.',
-    href: '#',
+    href: '#products',
     stat: { value: '100%', label: 'CSS layout control' },
     visual: (
       <div className="feat-visual feat-visual--payments">
@@ -33,7 +33,7 @@ const products = [
     label: 'Dynamic CMS',
     headline: 'Structure and manage structured content',
     body: 'Define custom schemas, link database tables, and design dynamic page templates. Empower marketers and writers to add content directly.',
-    href: '#',
+    href: '#products',
     stat: { value: 'Unlimited', label: 'custom database records' },
     visual: (
       <div className="feat-visual feat-visual--connect">
@@ -59,7 +59,7 @@ const products = [
     label: 'Managed Hosting',
     headline: 'Fast, secure, and globally scale hosting',
     body: 'Launch on a serverless infrastructure powered by AWS and Fastly. Enjoy guaranteed 99.99% uptime, automatic SSL, and HTTP/3 support.',
-    href: '#',
+    href: '#products',
     stat: { value: '99.99%', label: 'guaranteed hosting SLA' },
     visual: (
       <div className="feat-visual feat-visual--billing">
@@ -83,7 +83,7 @@ const products = [
     label: 'Localization',
     headline: 'Tailor and localize pages per country',
     body: 'Translate text layouts, customize images, and adjust SEO settings for international regions. Serve localized versions of every page instantly.',
-    href: '#',
+    href: '#products',
     stat: { value: '135+', label: 'regions & languages supported' },
     visual: (
       <div className="feat-visual feat-visual--radar">
@@ -103,7 +103,7 @@ const products = [
     label: 'Optimize',
     headline: 'Native A/B testing and AI personalization',
     body: 'Run visual A/B tests, customize content for different target audiences, and optimize layouts for conversion with native AI-powered engines.',
-    href: '#',
+    href: '#products',
     stat: { value: '25%+', label: 'average conversion lift' },
     visual: (
       <div className="feat-visual feat-visual--issuing">
@@ -132,7 +132,7 @@ const products = [
     label: 'Analyze',
     headline: 'Understand layout activity with native reports',
     body: 'Monitor traffic counts, track button clicks, measure conversions, and study page scroll heights — all without cookies or third-party tags.',
-    href: '#',
+    href: '#products',
     stat: { value: 'Privacy', label: 'first native analytics' },
     visual: (
       <div className="feat-visual feat-visual--treasury">

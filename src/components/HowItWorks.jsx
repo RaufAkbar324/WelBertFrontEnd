@@ -85,10 +85,10 @@ const HowItWorks = () => (
 
       {/* CTA */}
       <div className="how__cta text-center" data-reveal="fade" data-delay="300">
-        <a href="#" className="btn btn--primary" id="how-get-started">
+        <a href="#contact" className="btn btn--primary" id="how-get-started">
           Get started for free
         </a>
-        <a href="#" className="btn btn--secondary" id="how-docs">Explore layout designer</a>
+        <a href="#services" className="btn btn--secondary" id="how-docs">Explore layout designer</a>
       </div>
     </div>
   </section>
