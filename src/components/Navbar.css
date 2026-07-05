@@ -12,19 +12,7 @@
 }
 
 .navbar::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 96px;
-    background: radial-gradient(
-        circle at 20% 0%,
-        rgba(63, 114, 175, 0.12),
-        transparent 52%
-    );
-    pointer-events: none;
-    z-index: -1;
+    display: none;
 }
 
 .navbar__inner {
