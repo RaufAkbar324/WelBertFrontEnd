@@ -1,0 +1,156 @@
+/* ============================================================
+   WHY CHOOSE US — WelBert Palette
+   ============================================================ */
+.why {
+    background: #f9f7f7;
+    padding: 110px 0;
+}
+
+.why__container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.why__left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.why__heading {
+    font-family: "Outfit", sans-serif;
+    font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+    font-weight: 700;
+    color: #112d4e;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.why__heading em {
+    font-style: normal;
+    color: #3f72af;
+}
+
+.why__body {
+    font-family: "Inter", sans-serif;
+    font-size: 1rem;
+    color: rgba(17, 45, 78, 0.65);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ── Right ── */
+.why__right {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.why-card {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: #ffffff;
+    border: 1px solid #dbe2ef;
+    border-radius: 12px;
+    padding: 22px 24px;
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+    cursor: pointer;
+}
+
+.why-card:hover {
+    border-color: #3f72af;
+    box-shadow: 0 12px 32px rgba(63, 114, 175, 0.12);
+    transform: translateX(6px);
+}
+
+.why-card:hover .why-card__icon {
+    background: rgba(63, 114, 175, 0.12);
+    border-color: rgba(63, 114, 175, 0.18);
+    color: #3f72af;
+    transform: scale(1.05);
+}
+
+.why-card__icon {
+    flex-shrink: 0;
+    width: 38px;
+    height: 38px;
+    background: rgba(63, 114, 175, 0.08);
+    border: 1px solid rgba(63, 114, 175, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3f72af;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.why-card__icon svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+}
+
+.why-card__content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.why-card__title {
+    font-family: "Outfit", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #112d4e;
+    margin: 0;
+    transition: color 0.3s ease;
+}
+
+.why-card:hover .why-card__title {
+    color: #3f72af;
+}
+
+.why-card__desc {
+    font-family: "Inter", sans-serif;
+    font-size: 0.875rem;
+    color: rgba(17, 45, 78, 0.7);
+    line-height: 1.6;
+    margin: 0;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.why-card:hover .why-card__desc {
+    max-height: 120px;
+    opacity: 1;
+    margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+    .why__container {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+}
+
+@media (max-width: 560px) {
+    .why {
+        padding: 72px 0;
+    }
+}

@@ -1,0 +1,123 @@
+/* =========================================
+   HOW IT WORKS - STRIPE STYLE
+   ========================================= */
+.how__header { margin-bottom: 56px; }
+
+.how__steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative;
+  margin-bottom: 56px;
+}
+
+/* Step card */
+.how-step {
+  position: relative;
+}
+
+.how-step__card {
+  background: white;
+  border: 1px solid #e6ebf1;
+  border-radius: 20px;
+  padding: 36px 28px;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 3px rgba(10,37,64,0.04), 0 4px 16px rgba(10,37,64,0.04);
+}
+
+.how-step__card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top left, color-mix(in srgb, var(--step-color) 8%, transparent) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  border-radius: inherit;
+}
+
+.how-step__card:hover {
+  box-shadow: 0 12px 40px rgba(10,37,64,0.1);
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--step-color) 20%, #e6ebf1);
+}
+.how-step__card:hover::before { opacity: 1; }
+
+/* Step number */
+.how-step__num {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  margin-bottom: 18px;
+  opacity: 0.6;
+}
+
+/* Icon */
+.how-step__icon {
+  margin-bottom: 20px;
+}
+
+/* Title */
+.how-step__title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0a2540;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+/* Desc */
+.how-step__desc {
+  font-size: 0.9rem;
+  color: #425466;
+  line-height: 1.65;
+}
+
+/* Connector */
+.how-step__connector {
+  position: absolute;
+  top: 52px;
+  right: -16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  pointer-events: none;
+}
+
+.how-step__connector-line {
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.how-step__connector-arrow {
+  font-size: 1.4rem;
+  line-height: 1;
+  margin-left: -2px;
+  font-weight: 700;
+}
+
+/* Bottom CTA */
+.how__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .how__steps { grid-template-columns: 1fr; }
+  .how-step__connector { display: none; }
+  .how-step__card { padding: 28px 24px; }
+}
+
+@media (max-width: 640px) {
+  .how__cta { flex-direction: column; width: 100%; }
+  .how__cta .btn { width: 100%; justify-content: center; }
+}

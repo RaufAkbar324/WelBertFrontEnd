@@ -1,0 +1,287 @@
+/* ============================================================
+   FEATURES (UNIFIED PLATFORM) — Stripe-Exact
+   ============================================================ */
+
+/* Header */
+.features__header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 72px;
+}
+
+/* Bento grid */
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* ── Feature Card ── */
+.feat-card {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s;
+  box-shadow: 0 1px 3px rgba(10,37,64,0.04), 0 4px 16px rgba(10,37,64,0.03);
+  cursor: default;
+}
+.feat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 32px rgba(10,37,64,0.1), 0 2px 8px rgba(10,37,64,0.06);
+  border-color: rgba(10,37,64,0.07);
+}
+
+/* Accent bar */
+.feat-card__bar {
+  height: 3px;
+  background: var(--feat-color, #635bff);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+}
+.feat-card:hover .feat-card__bar { transform: scaleX(1); }
+
+/* Radial glow on hover */
+.feat-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 20%, var(--feat-bg, rgba(99,91,255,0.06)), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.feat-card:hover::after { opacity: 1; }
+
+/* Visual area */
+.feat-card__visual {
+  height: 180px;
+  background: var(--feat-bg, rgba(99,91,255,0.05));
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.feat-visual { width: 100%; height: 100%; position: relative; }
+
+/* ── Payments visual ── */
+.feat-visual--payments { display: flex; flex-direction: column; gap: 8px; padding: 8px; }
+.pay-card {
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: white;
+  font-size: 0.7rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pay-card--visa {
+  background: linear-gradient(135deg, #1a1f71, #635bff);
+  position: absolute;
+  top: 12px; left: 12px;
+  width: 140px;
+  box-shadow: 0 6px 20px rgba(99,91,255,0.4);
+}
+.pay-card--mc {
+  background: linear-gradient(135deg, #eb001b, #f79e1b);
+  position: absolute;
+  top: 28px; right: 12px;
+  width: 120px;
+  box-shadow: 0 6px 20px rgba(235,0,27,0.25);
+}
+.pay-card__chip {
+  width: 20px; height: 15px;
+  background: rgba(255,200,50,0.6);
+  border-radius: 3px;
+}
+.pay-card__stripe { letter-spacing: 0.06em; opacity: 0.85; font-size: 0.65rem; }
+.pay-card__brand { align-self: flex-end; font-size: 0.8rem; }
+.pay-mc-circles { display: flex; }
+.pay-mc-circles div { width: 16px; height: 16px; border-radius: 50%; }
+.pay-mc-circles div:first-child { background: #eb001b; }
+.pay-mc-circles div:last-child  { background: #f79e1b; margin-left: -7px; opacity: 0.85; }
+.pay-toast {
+  position: absolute;
+  bottom: 10px; left: 50%; transform: translateX(-50%);
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(10,37,64,0.12);
+  font-size: 0.75rem;
+  color: var(--color-text);
+}
+
+/* ── Connect visual ── */
+.feat-visual--connect { display: flex; flex-direction: column; gap: 12px; justify-content: center; align-items: center; }
+.connect-flow { display: flex; align-items: center; gap: 8px; }
+.connect-node {
+  padding: 6px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: white;
+  color: var(--color-text);
+}
+.connect-arrow { color: var(--color-text-light); font-size: 1rem; }
+.connect-bars { display: flex; align-items: flex-end; gap: 5px; height: 48px; width: 160px; }
+.connect-bar { flex: 1; border-radius: 3px 3px 0 0; transition: height 0.5s; }
+
+/* ── Billing visual ── */
+.feat-visual--billing { display: flex; align-items: center; justify-content: center; }
+.billing-card {
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+  width: 100%;
+  box-shadow: 0 2px 12px rgba(10,37,64,0.08);
+}
+.billing-label { font-size: 0.68rem; color: var(--color-text-light); margin-bottom: 4px; }
+.billing-amount { font-size: 1.4rem; font-weight: 800; color: var(--color-text); letter-spacing: -0.04em; margin-bottom: 12px; }
+.billing-chart { display: flex; align-items: flex-end; gap: 3px; height: 40px; margin-bottom: 10px; }
+.billing-bar { flex: 1; border-radius: 2px 2px 0 0; background: linear-gradient(180deg, #00c896, rgba(0,200,150,0.3)); }
+.billing-row { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--color-text-muted); padding: 3px 0; }
+
+/* ── Radar visual ── */
+.feat-visual--radar { position: relative; display: flex; align-items: center; justify-content: center; }
+.radar-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255,126,179,0.25);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: radarPulse 3s ease-in-out infinite;
+}
+.radar-ring--1 { width: 60px;  height: 60px;  animation-delay: 0s; }
+.radar-ring--2 { width: 100px; height: 100px; animation-delay: 0.5s; }
+.radar-ring--3 { width: 140px; height: 140px; animation-delay: 1s; }
+@keyframes radarPulse {
+  0%,100% { opacity: 0.5; transform: translate(-50%,-50%) scale(1); }
+  50%      { opacity: 0.2; transform: translate(-50%,-50%) scale(1.04); }
+}
+.radar-center { font-size: 1.8rem; z-index: 2; }
+.radar-dot {
+  position: absolute;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* ── Issuing visual ── */
+.feat-visual--issuing { display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.issue-card {
+  background: linear-gradient(135deg, #ff8c42, #ff6b35);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: white;
+  box-shadow: 0 8px 24px rgba(255,140,66,0.35);
+}
+.issue-card__top, .issue-card__bottom { display: flex; justify-content: space-between; align-items: center; }
+.issue-card__logo { font-size: 1.2rem; font-weight: 900; opacity: 0.8; }
+.issue-limit { background: white; border: 1px solid var(--color-border); border-radius: 10px; padding: 10px 14px; }
+.issue-limit-bar {
+  height: 6px;
+  background: rgba(0,0,0,0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.issue-limit-bar div {
+  height: 100%;
+  background: linear-gradient(90deg, #ff8c42, #ff6b35);
+  border-radius: 3px;
+}
+
+/* ── Treasury visual ── */
+.feat-visual--treasury { display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.treasury-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  box-shadow: 0 1px 4px rgba(10,37,64,0.04);
+}
+
+/* ── Card body ── */
+.feat-card__body {
+  padding: 20px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.feat-card__label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.feat-card__title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.feat-card__desc {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  line-height: 1.62;
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.feat-card__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.feat-card__stat { display: flex; flex-direction: column; gap: 2px; }
+.feat-card__stat-val {
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.feat-card__stat-label {
+  font-size: 0.7rem;
+  color: var(--color-text-light);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.feat-card__link { font-size: 0.875rem; font-weight: 600; flex-shrink: 0; }
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .features__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .features__grid { grid-template-columns: 1fr; }
+  .features__header { margin-bottom: 40px; }
+}

@@ -1,23 +1,43 @@
-import logo from './logo.svg';
+import React from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import AboutSnapshot from './components/AboutSnapshot';
+import ServicesOverview from './components/ServicesOverview';
+import FeaturedProjects from './components/FeaturedProjects';
+import WhyChooseUs from './components/WhyChooseUs';
+import CoreValues from './components/CoreValues';
+import ClientTestimonials from './components/ClientTestimonials';
+import GetInTouch from './components/GetInTouch';
+import Footer from './components/Footer';
+import useScrollReveal from './hooks/useScrollReveal';
 import './App.css';
 
 function App() {
+  useScrollReveal(0.1);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div className="app">
+      <Navbar />
+      <main>
+        <Hero />
+        <div
+          className="main-content-wrapper"
+          style={{
+            position: 'relative',
+            zIndex: '10',
+            background: 'var(--color-bg, #ffffff)',
+          }}
         >
-          Learn React
-        </a>
-      </header>
+          <AboutSnapshot />
+          <ServicesOverview />
+          <FeaturedProjects />
+          <WhyChooseUs />
+          <CoreValues />
+          <ClientTestimonials />
+          <GetInTouch />
+        </div>
+      </main>
+      <Footer />
     </div>
   );
 }

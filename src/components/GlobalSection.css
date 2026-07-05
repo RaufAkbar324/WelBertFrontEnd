@@ -1,0 +1,157 @@
+/* ============================================================
+   GLOBAL SECTION — Stripe-Exact
+   ============================================================ */
+.global {
+  background: #f6f9fc;
+  overflow: hidden;
+}
+
+.global__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* Stats */
+.global__stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.global__stat {
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  padding: 18px 16px;
+  box-shadow: 0 1px 4px rgba(10,37,64,0.04);
+  transition: all 0.25s var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+.global__stat::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-purple), var(--color-blue));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.global__stat:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+.global__stat:hover::before { transform: scaleX(1); }
+
+.global__stat-icon { font-size: 1.1rem; margin-bottom: 6px; }
+.global__stat-val {
+  font-size: 1.7rem;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: 5px;
+  background: linear-gradient(135deg, var(--color-purple), var(--color-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.global__stat-label {
+  font-size: 0.78rem;
+  color: var(--color-text-light);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Visual */
+.global__visual { display: flex; flex-direction: column; gap: 20px; }
+
+.global__globe-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.globe-svg {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  filter: drop-shadow(0 16px 48px rgba(99,91,255,0.15));
+  animation: float 8s ease-in-out infinite;
+}
+
+.globe-badge {
+  position: absolute;
+  bottom: 16px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text);
+  box-shadow: var(--shadow-md);
+}
+
+/* Regions */
+.global__regions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.global__region {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 10px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  font-size: 0.75rem;
+  box-shadow: 0 1px 3px rgba(10,37,64,0.04);
+  transition: all 0.2s;
+}
+.global__region:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.global__region-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.global__region-name {
+  font-weight: 600;
+  color: var(--color-text);
+  flex: 1;
+  font-size: 0.7rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.global__region-status {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.65rem;
+  color: var(--color-green-dark);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .global__layout { grid-template-columns: 1fr; gap: 52px; }
+}
+@media (max-width: 640px) {
+  .global__stats-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .global__regions { grid-template-columns: repeat(2, 1fr); }
+}

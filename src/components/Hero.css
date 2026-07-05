@@ -1,0 +1,397 @@
+/* ============================================================
+   HERO — Full-Screen Cinematic Slider (Catchy Premium Style)
+   ============================================================ */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  padding-top: 82px;
+  min-height: 520px;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Background layers ── */
+.hero__bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+
+.hero__bg-layer--active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.hero__media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.03);
+  transition: transform 8s ease-out;
+}
+
+.hero__bg-layer--active .hero__media {
+  transform: scale(1);
+}
+
+/* ── Cinematic gradient overlay ── */
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.45) 55%,
+      rgba(0, 0, 0, 0.15) 100%
+    ),
+    linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.5) 0%,
+      transparent 40%
+    );
+  z-index: 2;
+}
+
+/* ── Slide content ── */
+.hero__content {
+  position: relative;
+  z-index: 3;
+  max-width: 820px;
+  margin-left: clamp(32px, 7vw, 120px);
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.hero__content--in {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.hero__content--out {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+/* ── Animated badge ── */
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(63, 114, 175, 0.22);
+  border: 1px solid rgba(63, 114, 175, 0.5);
+  backdrop-filter: blur(8px);
+  color: #DBE2EF;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+}
+
+.hero__badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #3F72AF;
+  box-shadow: 0 0 0 0 rgba(63, 114, 175, 0.7);
+  animation: badgePulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes badgePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(63, 114, 175, 0.7); }
+  50%       { box-shadow: 0 0 0 6px rgba(63, 114, 175, 0); }
+}
+
+/* ── Headline ── */
+.hero__title {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(2.8rem, 6.2vw, 4.8rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.07;
+  color: #ffffff;
+  margin: 0 0 22px 0;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Subtitle ── */
+.hero__subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.6;
+  margin: 0 0 38px 0;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  max-width: 580px;
+}
+
+/* ── Italic highlighted word ── */
+.hero__highlight {
+  font-style: italic;
+  font-weight: 600;
+  color: #DBE2EF;
+  text-decoration: underline;
+  text-decoration-color: rgba(63, 114, 175, 0.6);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+/* ── CTA row ── */
+.hero__cta-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* ── Pill CTA button ── */
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #3F72AF;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.22s ease, transform 0.22s ease;
+}
+
+.hero__cta:hover {
+  background: #112D4E;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.hero__cta-arrow {
+  font-size: 1.1rem;
+  transition: transform 0.22s ease;
+}
+
+.hero__cta:hover .hero__cta-arrow {
+  transform: translateX(5px);
+}
+
+/* ── Ghost CTA ── */
+.hero__cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero__cta-ghost:hover {
+  color: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* ── Navigation arrows ── */
+.hero__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  font-size: 2.2rem;
+  line-height: 1;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  padding: 0;
+  user-select: none;
+  backdrop-filter: blur(6px);
+}
+
+.hero__nav:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-50%) scale(1.09);
+}
+
+.hero__nav--prev { left: 22px; }
+.hero__nav--next { right: 22px; }
+
+/* ── Slide dots — CENTERED ── */
+.hero__dots {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.hero__dot {
+  position: relative;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.28);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.hero__dot--active {
+  background: rgba(255, 255, 255, 0.28);
+  transform: scaleY(1.1);
+}
+
+.hero__dot:not(.hero__dot--active):hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* Progress fill inside active dot */
+.hero__dot-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: none;
+}
+
+/* ── Scroll hint ── */
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 28px;
+  right: 36px;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+.hero__scroll-hint:hover {
+  opacity: 0.9;
+}
+
+.hero__scroll-mouse {
+  width: 20px;
+  height: 32px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 5px;
+}
+
+.hero__scroll-wheel {
+  width: 3px;
+  height: 7px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 2px;
+  animation: scrollWheel 1.6s ease-in-out infinite;
+}
+
+@keyframes scrollWheel {
+  0%   { transform: translateY(0); opacity: 1; }
+  60%  { transform: translateY(8px); opacity: 0; }
+  61%  { transform: translateY(0); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.hero__scroll-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .hero__content {
+    margin-left: 24px;
+    margin-right: 24px;
+    max-width: 100%;
+  }
+
+  .hero__nav {
+    width: 38px;
+    height: 38px;
+    font-size: 1.8rem;
+  }
+
+  .hero__nav--prev { left: 10px; }
+  .hero__nav--next { right: 10px; }
+
+  .hero__scroll-hint {
+    display: none;
+  }
+
+  .hero__dots {
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .hero__subtitle {
+    font-size: 0.9rem;
+  }
+
+  .hero__cta {
+    font-size: 0.78rem;
+    padding: 11px 20px;
+  }
+
+  .hero__dot {
+    width: 26px;
+  }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}

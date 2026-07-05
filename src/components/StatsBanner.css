@@ -1,0 +1,71 @@
+/* =========================================
+   STATS BANNER - STRIPE STYLE
+   ========================================= */
+.stats-banner {
+  background: #f6f9fc;
+  border-top: 1px solid #e6ebf1;
+  border-bottom: 1px solid #e6ebf1;
+  padding: 0;
+  overflow: hidden;
+}
+
+.stats-banner__inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+}
+
+.stats-banner__item {
+  position: relative;
+  padding: 48px 32px;
+  text-align: center;
+  transition: background 0.2s;
+}
+.stats-banner__item:hover {
+  background: rgba(99,91,255,0.03);
+}
+
+.stats-banner__divider {
+  position: absolute;
+  left: 0;
+  top: 24px;
+  bottom: 24px;
+  width: 1px;
+  background: #e6ebf1;
+}
+
+.stats-banner__value {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stats-banner__label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #0a2540;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+
+.stats-banner__sub {
+  font-size: 0.8125rem;
+  color: #697386;
+  font-weight: 400;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .stats-banner__inner { grid-template-columns: repeat(2, 1fr); }
+  .stats-banner__item { padding: 36px 24px; }
+  /* Remove left dividers on first of each row */
+  .stats-banner__item:nth-child(3) .stats-banner__divider { display: none; }
+}
+
+@media (max-width: 540px) {
+  .stats-banner__inner { grid-template-columns: 1fr 1fr; }
+  .stats-banner__value { font-size: 1.75rem; }
+  .stats-banner__item { padding: 28px 16px; }
+}
